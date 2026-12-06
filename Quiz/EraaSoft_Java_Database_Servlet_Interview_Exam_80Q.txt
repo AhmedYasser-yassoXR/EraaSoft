@@ -1,0 +1,273 @@
+Section 1 
+
+Q1-B
+
+Q2- Result 3:2
+    Explantion: A = 3.4 but because both numbers are integers, java removes the decimal part without rounding.
+
+int b = 17 % 5;  The % operator returns the remainder after division.    - 5 × 3 = 15 
+      - 17 − 15 = 2
+
+
+Q3- A
+
+Q4- Result -> 6 10
+1- initial value                                     x = 4
+2- x++                 value used=4          current x = 5
+3- ++x                 value used=6          current x = 6
+4- y =4+6                 value used=10      current x = 6
+
+
+Q5- Cause: scanner.nextInt() reads the integer but leaves the newline character (\n) in the input buffer. Must add  scanner.nextLine() after int age = scanner.nextInt(); this line to read the full name.
+
+Q6- B
+
+Q7- Result: true false true
+Explanation: (==) Compare the object references .equals() To compare Value
+
+Q8- C
+ 
+
+Q10- C
+
+Q11- Result -> 0 , 7 , 3
+Explanation: The array has 3 elements, and Java automatically initializes array elements to 0. When values[1] = 7 executes, it changes the second element to 7. Therefore, values[0] is 0, values[1] is 7, and values.length is 3
+
+Q12- public static void change(int x) {
+    x = 100;
+}
+
+public static void main(String[] args) {
+    int number = 10;
+    change(number);
+    System.out.println(number);
+}
+
+Q13- C
+
+
+Q14- Java automatically provides a default no-argument constructor only when we do not declare any constructor ourselves. Once we create a constructor with a parameter, Java stops generating the no-argument constructor automatically. To fix this, we can explicitly add a no-argument constructor.
+
+Q15- B
+
+Q16- Method Overloading means having multiple methods with the same name but different parameters (number, type, or order). It is resolved at compile time and is an example of compile-time polymorphism.
+
+Method Overriding means a child class provides its own implementation of a method inherited from the parent class. It is resolved at runtime, depending on the actual object, and is an example of runtime polymorphism. 
+
+Q17- Result -> Cat
+Explanation: Although the reference variable a has the type Animal, it points to an object of type Cat because of Animal a = new Cat();. When a.sound() is called, Java checks the actual object type at runtime and executes the overridden sound() method in the Cat class. This is called Runtime Polymorphism (Method Overriding).
+
+Q18- C
+
+Q19- Inheritance is one of the main concepts of Object-Oriented Programming (OOP). It allows a class (child class) to inherit properties and methods from another class (parent class), promoting code reusability and reducing code duplication. The child class can also add new features or override inherited methods to provide different behavior. In Java, inheritance is implemented using the extends keyword. For example, a Car class can inherit from a Vehicle class because a car is a vehicle.
+
+Q20- B
+
+Q22- ArrayList provides fast indexed access (O(1)) because it uses a dynamic array, but inserting or removing elements in the middle is slower (O(n)) because elements must be shifted. LinkedList provides slower indexed access (O(n)) because it uses linked nodes, but insertion and removal are efficient (O(1)) when the position is already reached. Use ArrayList when frequent reading and indexed access are required, and LinkedList when frequent insertions and removals are needed.
+
+
+Q23- B
+
+Q24- The problem occurs because TreeSet needs a way to compare and sort Employee objects, but the Employee class does not provide a natural ordering.
+
+There are two valid solutions:
+1. Comparable: Implement the Comparable<Employee> interface inside the Employee class and override compareTo() to define the natural ordering.
+2. Comparator: Create a separate Comparator<Employee> and override compare() to define the sorting criteria, then pass it to the TreeSet constructor.
+
+Q25- A
+Q26- because the parameter type is different. It is considered method overloading, not overriding.
+
+Q27- C
+
+Q28- The compiler reports an error because IOException is a subclass of Exception. Catching Exception first means it will already catch IOException, making the second catch block unreachable.
+
+Q29- 
+throw: Used inside a method to explicitly throw an exception.
+throws: Used in the method declaration to indicate which exceptions the method might throw.
+
+Custom Checked Exception: Extends Exception. Use it when the caller should be forced to handle or declare a recoverable problem, such as an invalid bank transaction.
+Custom Unchecked Exception: Extends RuntimeException. Use it for programming errors or invalid conditions that callers are not required to catch, such as invalid application state. 
+
+
+Q30- C
+Q31- Result- 2
+Explanation:
+1. stream() – Creates a stream from the list.
+2. filter(n -> n % 2 == 0) – Keeps only even numbers: [2, 2, 4].
+3. distinct() – Removes duplicates: [2, 4].
+4. count() – Counts the remaining elements: 2.
+
+Q32- List<String> names = employees.stream()
+    .filter(e -> e.getSalary() > threshold)
+    .sorted(Comparator.comparing(Employee::getSalary).reversed())
+    .map(Employee::getName)
+    .collect(Collectors.toList());
+
+Q35- Refactoring:
+
+Split the class into three separate classes:
+1. FileReader – Responsible for reading files.
+2. DataValidator – Responsible for validating data.
+3. NotificationService – Responsible for sending notifications.
+This makes the code easier to maintain, test, and modify.
+
+Suitable Design Patterns:
+- Factory Method: Use it when creating different types of objects, such as creating Email, SMS, or Push Notification objects without exposing the creation logic to the client.
+- Singleton: Use it when only one shared instance of a class is needed, such as a configuration manager.
+
+
+
+SECTION 2
+
+Q36- B
+Q37- The error is AUTO_INCREMENT, which is not valid Oracle SQL syntax. Oracle uses IDENTITY columns instead.
+
+CREATE TABLE students (
+    id NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR2(50) NOT NULL
+);
+
+Q38- A PRIMARY KEY uniquely identifies each row in a table and does not allow NULL values. A UNIQUE constraint ensures that values in a column (or combination of columns) are unique, but it allows NULL values in Oracle.
+- PRIMARY KEY: A table can have only one primary key.
+- UNIQUE: A table can have multiple UNIQUE constraints.
+- NULL handling: A PRIMARY KEY cannot contain NULL, while a UNIQUE constraint allows NULL values. In Oracle, a single-column UNIQUE constraint can have multiple NULL values.
+
+Q39- C
+Q40- CREATE TABLE STUDENTS (
+    ID NUMBER GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    NAME VARCHAR2(100) NOT NULL,
+    EMAIL VARCHAR2(100) UNIQUE,
+    AGE NUMBER CHECK (AGE >= 16)
+);
+
+Q41- B
+Q42- Result: COUNT(*)4	COUNT(DISTINCT salary)3	AVG(salary)4250
+
+Explanation:
+1. COUNT(*) → Counts all rows = 4.
+2. COUNT(DISTINCT salary) → Counts unique salaries (3000, 4000, 6000) = 3.
+3. AVG(salary) → Calculates the average, including duplicates:
+
+
+Q43- The Correction-> SELECT department_id, AVG(salary)
+FROM employees
+GROUP BY department_id;
+
+Grouping Rule:
+Every column in the SELECT statement must either:
+1. Be included in the GROUP BY clause.
+2. Be used inside an aggregate function such as AVG(), SUM(), COUNT(), MIN(), or MAX().
+
+Q44- B
+Q45- SELECT department_id, COUNT(*) AS employee_count
+FROM employees
+GROUP BY department_id
+HAVING COUNT(*) > 5
+ORDER BY employee_count DESC;
+
+Q46-
+1. INNER JOIN: Returns only rows that have matching values in both tables. Unmatched rows are excluded.
+
+2. LEFT OUTER JOIN: Returns all rows from the left table and matching rows from the right table. Unmatched right-side rows appear with NULL values.
+
+3. RIGHT OUTER JOIN: Returns all rows from the right table and matching rows from the left table. Unmatched left-side rows appear with NULL values.
+
+4. FULL OUTER JOIN: Returns all rows from both tables, including matched and unmatched rows. Missing values appear as NULL.
+
+
+
+Q47- SELECT d.department_name, e.employee_name
+FROM DEPARTMENTS d
+LEFT JOIN EMPLOYEES e
+ON d.department_id = e.department_id;
+
+Q48- Result-> Nu;;
+Explanation: In a LEFT JOIN, all rows from the left table are retained. If no matching row exists in the right table, its columns contain NULL.
+- COUNT(*) counts all rows, including unmatched rows.
+- COUNT(right_table.primary_key) counts only non-NULL values, so unmatched rows are not counted.
+
+Q49- A
+
+Q51-
+IN = One of the values.
+ANY = At least one condition is true.
+ALL = Every condition must be true.
+
+Q52- SELECT employee_id,
+       employee_name,
+       salary
+FROM employees
+WHERE salary > (
+    SELECT AVG(salary)
+    FROM employees
+);
+
+Q54- B
+Q55- 
+DELETE vs UPDATE:
+- DELETE: Removes rows from a table.
+- UPDATE: Modifies existing values in one or more rows.
+Role of WHERE:
+
+The WHERE clause specifies which rows should be affected.
+
+Risk of omitting WHERE:
+- DELETE without WHERE → Deletes all rows from the table.
+- UPDATE without WHERE → Updates all rows in the table.
+
+
+
+Q59- The database uses one-to-many relationships for departments, doctors, patients, and appointments. A many-to-many relationship between prescriptions and medicines requires a junction table (PRESCRIPTION_ITEMS). Primary keys identify records, while foreign keys connect tables and maintain data integrity.
+
+Q60- C
+
+SECTION 3
+
+Q61- B
+Q62- The HTTP Request-Response Cycle describes how a Java web application communicates with a client:
+1. Browser (Client): Sends an HTTP request to the web server when the user visits a page or submits a form.
+2. Web Server / Container: Receives the request, identifies the appropriate servlet, and manages its execution.
+3. Servlet: Processes the request, executes business logic, may communicate with a database, and prepares the response.
+4. Response: The servlet sends an HTTP response containing a status code, headers, and content (HTML, JSON, etc.) back through the container to the browser.
+5. Browser: Receives and displays the response to the user.
+
+
+Q63- C
+Q64- False
+Q66- 404
+Q67- GET and POST are HTTP methods used to submit HTML forms. With GET, submitted values are carried in the URL as query parameters, making it suitable for retrieving data or searching. With POST, values are sent in the request body, making it suitable for submitting data, creating records, or updating information. GET requests can be bookmarked, while POST data does not appear directly in the URL.
+
+Q68- import java.io.IOException;
+import jakarta.servlet.annotation.WebServlet;
+import jakarta.servlet.http.HttpServlet;
+import jakarta.servlet.http.HttpServletRequest;
+import jakarta.servlet.http.HttpServletResponse;
+
+@WebServlet("/students")
+public class StudentServlet extends HttpServlet {
+
+    @Override
+    protected void doGet(HttpServletRequest request,
+                         HttpServletResponse response)
+            throws IOException {
+
+        String id = request.getParameter("id");
+
+        response.getWriter().println("Student ID: " + id);
+    }
+}
+
+
+Q69- B
+
+Q70-
+Q71-
+Q72-
+Q73-
+Q74-
+Q75-
+Q76-
+Q77-
+Q78-
+Q79-
+Q80-
